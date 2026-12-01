@@ -1,0 +1,5 @@
+name = "expanding_map_infinite_fixed_space"
+version = "1.0.0"
+defaultTargets = ["Supporting"]
+[[lean_lib]]
+name = "Supporting"

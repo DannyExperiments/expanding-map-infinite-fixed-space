@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the manuscript using these details."
+title: "The Wasserstein derivative of an expanding map"
+type: software
+authors:
+  - name: DannyExperiments
+preferred-citation:
+  type: article
+  title: "The Wasserstein derivative of an expanding map"
+  authors:
+    - name: DannyExperiments
+repository-code: "https://github.com/DannyExperiments/expanding-map-infinite-fixed-space"

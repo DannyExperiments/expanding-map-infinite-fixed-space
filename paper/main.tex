@@ -1,0 +1,61 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<5><6><7><8> cmr8 <9> cmr9 <10><10.95> cmr10 <12><14.4><17.28><20.74><24.88> cmr12}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{The Wasserstein derivative of an expanding map}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}
+For a positive-dimensional closed Riemannian manifold, a $C^2$ expanding map preserving a probability with positive $C^1$ density has an infinite-dimensional fixed space on the Wasserstein tangent. A local inverse-sheet difference and an adapted norm give an open disk of infinite-multiplicity eigenvalues.
+\end{abstract}
+\maketitle
+\section{The single-map question}
+
+Let \(M\) be a closed Riemannian manifold of dimension \(d\ge1\), possibly disconnected. Let \(\phi:M\to M\) be \(C^2\), preserve a probability measure \(\mu\) with positive \(C^1\) density, and satisfy
+\[
+\|d(\phi^n)_x v\|\ge C\lambda^n\|v\|\quad(n\ge1)
+\]
+for constants \(C>0\), \(\lambda>1\). Write \(H\) for the closure of smooth gradients in \(L^2(\mu;TM)\). The source identifies the derivative \(\mathfrak D_\phi\) on \(H\) with the adjoint of gradient pullback \cite[Proposition~3.22]{source}. If the Riemannian distance across components is taken to be infinite, this tangent and derivative are those on the stratum of measures with the component masses of \(\mu\). On that stratum the metric and the tangent formula are computed componentwise, with each component weighted by its mass.
+
+\begin{theorem}
+Every \(t\in\mathbb R\) with \(|t|<\lambda\) has infinite-dimensional eigenspace for \(\mathfrak D_\phi\). The same conclusion holds for \(|t|<\lambda\) on the complexification of \(H\). In particular the fixed space is infinite dimensional.
+\end{theorem}
+
+\begin{proof}
+Let \(K\) be the restriction to \(H\) of \(u\mapsto(d\phi)^\ast(u\circ\phi)\). By the chain rule \(K\) sends a smooth gradient to the gradient of a \(C^2\) composition, which lies in \(H\) by smooth \(C^1\) approximation. Boundedness on the ambient \(L^2\) space follows from invariance and bounded derivative. The same invariance and the least singular-value bound for \(d(\phi^n)\) give \(\|K^n u\|_2\ge C\lambda^n\|u\|_2\). In particular \(K\) has closed range.
+
+\emph{A uniformly expanding equivalent norm.}
+Fix \(a\) with \(\max(1,|t|)<a<\lambda\), and choose \(N\) with \(C\lambda^N\ge a^N\). Define
+\[
+\|u\|_{\mathrm{new}}^2=\sum_{j=0}^{N-1}a^{-2j}\|K^j u\|_2^2 .
+\]
+This is an equivalent Hilbert norm since the sum is finite and includes \(\|u\|_2^2\). For \(Ku\), reindex the sum and factor out \(a^2\). The original \(j=0\) term is replaced by \(a^{-2N}\|K^Nu\|_2^2\ge \|u\|_2^2\). Thus \(\|Ku\|_{\mathrm{new}}\ge a\|u\|_{\mathrm{new}}\).
+
+\emph{The range defect.}
+The expansion makes \(\phi\) a local diffeomorphism. Its image is closed by compactness. Any open complement would have positive \(\mu\)-mass by full support and empty inverse image, contradicting invariance. Thus \(\phi\) is onto. The collection of connected components is finite since the components are open and \(M\) is compact. The induced surjection of this collection is a permutation, and each component maps to the next by a finite covering. On a component cycle of period \(h\), suppose all the component coverings have degree one. The return \(\phi^h\) on any component there is then a diffeomorphism. A sufficiently high inverse power strictly contracts its intrinsic Riemannian distances by the expansion assumption, yet maps that compact component onto itself. Its diameter is positive since \(d\ge1\), a contradiction. Consequently some component covering has at least two sheets. Component masses are constant along each permutation cycle by invariance, so \(\phi_\ast\) sends the indicated stratum into itself.
+
+Use the metric identification of gradients with one-forms, in which \(K=\phi^\ast\) on the gradient space. Let \(U\) be a relatively compact coordinate ball inside an evenly covered neighborhood of the component with the two-sheet property, on the target side, and choose two distinct inverse branches \(s_1,s_2\) there. The operator \(L\eta=s_1^\ast\eta-s_2^\ast\eta\) is bounded into \(L^2(U;T^\ast U)\) by change of variables and bounded Jacobians and derivatives on the compact closures. It kills the range of \(K\) because \(\phi\circ s_i=\operatorname{id}_U\). For a smooth bump \(g\) supported inside \(U\), put \(h=g\circ\phi\) on the sheet \(s_1(U)\) and zero elsewhere. This is globally \(C^2\) with \(dh\in H\). Then \(L(dh)=dg\). Choose arbitrarily many nonconstant bumps on disjoint smaller balls to see that the image is infinite dimensional. Thus the closed range of \(K\) has infinite codimension.
+
+\emph{Eigenvectors throughout the disk.}
+In the new inner product let \(J\) be the adjoint of \(K\). Extend \(K^{-1}:\operatorname{ran}K\to H\) by zero on the new orthogonal complement of its domain. This gives a bounded left inverse \(B\) with \(\|B\|\le a^{-1}\). Its new adjoint \(R\) obeys \(JR=I\) and \(\|R\|\le a^{-1}\). The kernel of \(J\) is infinite dimensional by the range defect. For each \(h\in\ker J\), the vector \(v=(I-tR)^{-1}h\) is defined by the Neumann series. Since \(v=h+tRv\), it satisfies \(Jv=tv\), and the parameterization by \(h\) is injective.
+
+If the new inner product is \(\langle G\,\cdot,\cdot\rangle\), then \(G\) is positive, bounded and invertible, and \(J=G^{-1}\mathfrak D_\phi G\). The map \(v\mapsto Gv\) transfers these eigenvectors to \(\mathfrak D_\phi\). The same argument applies after complexification.
+\end{proof}
+
+\section{Relation to earlier special cases}
+
+Kloeckner proves the circle fixed-space result using a weighted transfer operator \cite[Proposition~5.3]{circle}. The authors of \cite[Section~4 and Question~5.1]{source} derive a disk in the linear torus case by following orbits of Fourier frequencies. The local sheet argument above applies without a linear model, covering positive-dimensional expanding systems with the stated regularity. The simultaneous two-map question in the same source remains open.
+
+\section*{Verification and disclosure}
+The manuscript is a private candidate with AI-assisted preparation. The director's first mathematical pass and literature comparison are included with the source. The Lean file checks the inverse-branch cancellation identity and the arithmetic for reindexing a finite weighted norm sum. External peer review remains pending.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

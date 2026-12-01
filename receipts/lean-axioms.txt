@@ -1,0 +1,2 @@
+'inverseBranchCancellation' does not depend on any axioms
+'slidingSumBound' depends on axioms: [propext, Quot.sound]
